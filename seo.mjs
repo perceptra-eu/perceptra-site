@@ -286,8 +286,9 @@ Sito: ${ORIGIN}
 cpSync('brand', 'public/brand', { recursive: true });
 copyFileSync('brand/perceptra-symbol.svg', 'public/favicon.svg');
 
-/* any other file next to index.html (og.png, 404.html, ...) */
-const SKIP = ['index.html', 'seo.mjs', 'package.json', 'vercel.json', 'CNAME', 'README.md'];
+/* any other file next to index.html (og.png, 404.html, ...);
+   the AI instruction files (AGENTS.md, CLAUDE.md, CLAUDE.local.md) are for the repository, not the site */
+const SKIP = ['index.html', 'seo.mjs', 'package.json', 'vercel.json', 'CNAME', 'README.md', 'AGENTS.md', 'CLAUDE.md', 'CLAUDE.local.md'];
 for (const f of readdirSync('.')) {
   if (f.startsWith('.') || SKIP.includes(f)) continue;
   if (statSync(f).isFile()) copyFileSync(f, 'public/' + f);
